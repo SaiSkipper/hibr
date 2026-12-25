@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.wasm binary
+*.jpg binary
+*.webp binary
+*.tflite binary
+*.binarypb binary
+*.data binary
+*.woff2 binary
+*.ico binary
+*.png binary
+hibr/web/vendor/** linguist-vendored -text

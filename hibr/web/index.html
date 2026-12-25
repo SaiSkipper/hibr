@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-JPe8ExJPmdQB+ZZXNTf1eLLJTBjYj0boRaK03q7uzn8=' 'wasm-unsafe-eval'; connect-src 'self' blob: data:; img-src 'self' blob: data:; media-src 'self' blob: mediastream:; worker-src 'self' blob:; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>حبر</title>
+<script>
+// If one of the page's files gets lost on the way, the window would stay empty: open the page again.
+// This is written here, and before everything else, so that it needs no file itself.
+{
+  const tries = Number(sessionStorage.getItem("tries"));
+  let done = false;
+  const check = () => {
+    if (done) return;
+    done = true;
+    sessionStorage.removeItem("tries");
+    if (globalThis.hibr) return; // main.js sets this at its very end
+    if (tries === 3) return void (document.getElementById("stuck").hidden = false);
+    sessionStorage.setItem("tries", tries + 1);
+    location.reload();
+  };
+  addEventListener("error", () => setTimeout(check, 300 * tries), true);
+  setTimeout(check, 8000 * (tries + 1));
+}
+</script>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="home">
+<main class="page" id="page">
+  <canvas id="paper" aria-hidden="true"></canvas>
+  <h1 class="word" id="word"><span data-t="name"></span></h1>
+  <div class="say">
+    <p class="tagline" data-t="tagline"></p>
+    <p class="problem" id="problem" role="alert" hidden></p>
+    <p class="problem" id="stuck" role="alert" hidden>ما قدرت أفتح التطبيق. سكّر الشباك وافتحه من جديد.<br><bdi lang="en">Hibr could not start. Close this window and open it again.</bdi></p>
+    <div class="actions">
+      <button class="primary" id="open" data-t="open"></button>
+      <button class="quiet" id="demo" data-t="demo"></button>
+    </div>
+    <p class="private" data-t="private"></p>
+  </div>
+  <p class="try" data-t="try"></p>
+  <button class="quiet language" data-language></button>
+</main>
+
+<canvas id="stage" width="1280" height="720" aria-hidden="true"></canvas>
+<canvas id="guide" width="1280" height="720" aria-hidden="true"></canvas>
+
+<p class="note" id="note" role="status" hidden></p>
+
+<nav class="bar" id="bar">
+  <button id="undo" data-t="undo"></button>
+  <button id="clear" data-t="clear"></button>
+  <button id="record"><i aria-hidden="true"></i><span></span></button>
+  <button id="photo" data-t="photo"></button>
+  <button id="settings-open" data-t="settings" aria-expanded="false" aria-controls="settings"></button>
+</nav>
+
+<aside class="settings" id="settings" hidden aria-labelledby="settings-title">
+  <header><h2 id="settings-title" data-t="settings"></h2><button class="quiet" id="settings-close" data-t="close"></button></header>
+  <fieldset><legend data-t="pen"></legend><div class="choices" id="pen"></div></fieldset>
+  <fieldset><legend data-t="size"></legend><div class="choices" id="size"></div></fieldset>
+  <label class="line"><input type="checkbox" id="wiping"><span data-t="wiping"></span></label>
+  <div>
+    <label class="line"><input type="checkbox" id="mirror"><span data-t="mirror"></span></label>
+    <p class="small" data-t="mirrorText"></p>
+  </div>
+  <div class="output" id="output-part" hidden>
+    <label class="line"><input type="checkbox" id="output"><span data-t="output"></span></label>
+    <p class="small" id="output-text"></p>
+  </div>
+  <label class="line camera"><span data-t="camera"></span><select id="camera"></select></label>
+  <p class="small keys" data-t="keys"></p>
+  <footer><button class="quiet" data-language></button><button class="quiet" id="home" data-t="home"></button></footer>
+</aside>
+
+<video id="video" muted playsinline hidden></video>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

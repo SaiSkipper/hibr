@@ -1,0 +1,7 @@
+The files in this folder are from MediaPipe, Copyright The MediaPipe Authors,
+https://github.com/google-ai-edge/mediapipe, used unchanged under the Apache
+License 2.0 (LICENSE.txt):
+
+  hands/    npm package @mediapipe/hands 0.4.1675469240
+
+The builds for browsers without SIMD were left out.
